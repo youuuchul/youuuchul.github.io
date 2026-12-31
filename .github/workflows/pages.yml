@@ -51,6 +51,14 @@ jobs:
           mkdir -p "dist/$key"
           gh release download resume -R youuuchul/portfolio-site -p resume.pdf -D "dist/$key"
           cp tools/resume_download.html "dist/$key/index.html"
+      - name: 영상 제작 과정 페이지 붙이기 (portfolio-site 비공개 Release)
+        env:
+          GH_TOKEN: ${{ secrets.PORTFOLIO_SITE_TOKEN }}
+        run: |
+          gh release download film -R youuuchul/portfolio-site -p film.tar -D "$RUNNER_TEMP"
+          tar -xf "$RUNNER_TEMP/film.tar" -C dist
+          for p in no-paddle star powder-blue; do test -f "dist/film/$p/index.html"; done
+          du -sh dist
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
